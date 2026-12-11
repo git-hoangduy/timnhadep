@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PostCategoryController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ProjectImportController;
 use App\Http\Controllers\Admin\ProjectCategoryController;
 use App\Http\Controllers\Admin\ListingController;
 use App\Http\Controllers\Admin\ListingCategoryController;
@@ -75,6 +76,8 @@ Route::group(['middleware' => ['auth:admin'], 'prefix' => 'admin'], function () 
     Route::resourceExtend('contact', ContactController::class);
     Route::resourceExtend('post', PostController::class);
     Route::resourceExtend('post-category', PostCategoryController::class);
+    Route::get('project/import', [ProjectImportController::class, 'create'])->name('project.import');
+    Route::post('project/import', [ProjectImportController::class, 'store'])->name('project.import.store');
     Route::resourceExtend('project', ProjectController::class);
     Route::resourceExtend('project-category', ProjectCategoryController::class);
     Route::resourceExtend('listing', ListingController::class);

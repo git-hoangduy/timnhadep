@@ -115,6 +115,9 @@
                                             <a class="dropdown-item" href="{{ route('project.create') }}">
                                                 Thêm dự án
                                             </a>
+                                            <a class="dropdown-item" href="{{ route('project.import') }}">
+                                                Nhập dự án nhanh (JSON)
+                                            </a>
                                             <a class="dropdown-item" href="{{ route('project.index') }}">
                                                 Danh sách dự án
                                             </a>

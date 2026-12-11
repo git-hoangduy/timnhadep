@@ -579,16 +579,22 @@
             // Animate stats counter
             const statNumbers = document.querySelectorAll('.stat-number');
             statNumbers.forEach(stat => {
-                const target = parseInt(stat.textContent);
+                // Giữ nguyên văn bản gốc (vd "10.089,9m²", "1.802"), chỉ chạy hiệu ứng trên phần số đầu.
+                const original = stat.textContent.trim();
+                const match = original.match(/^\d[\d.,]*/);
+                if (!match) return;
+                const suffix = original.slice(match[0].length);
+                const target = parseFloat(match[0].replace(/\./g, '').replace(',', '.'));
+                if (!target) return;
                 let current = 0;
                 const increment = target / 100;
                 const timer = setInterval(() => {
                     current += increment;
                     if (current >= target) {
-                        stat.textContent = stat.textContent;
+                        stat.textContent = original;
                         clearInterval(timer);
                     } else {
-                        stat.textContent = Math.round(current);
+                        stat.textContent = Math.round(current).toLocaleString('vi-VN') + suffix;
                     }
                 }, 20);
             });

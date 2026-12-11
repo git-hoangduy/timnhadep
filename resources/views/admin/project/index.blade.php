@@ -6,6 +6,7 @@
         <div class="col-md-12">
             <div class="mb-3">
                 <a href="{{ route('project.create') }}" class="btn btn-success">Thêm mới</a>
+                <a href="{{ route('project.import') }}" class="btn btn-outline-success">Nhập nhanh từ JSON</a>
             </div>
             <div class="card">
                 <div class="card-header d-flex justify-content-between">
